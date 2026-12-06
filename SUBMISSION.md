@@ -5,7 +5,7 @@
 - **Roll Number:** 23BCE11828
 - **Selected Problem Statement Identifier and Title:** Problem 4: AI voice agent safety and invariant verification
 - **GitHub Repository Link:** https://github.com/Parvathi-Mn/yubi-challenge-voiceguard
-- **Target Commit Hash:** 0a0cff69ffb04443455379b50c551b22956c6845
+- **Target Commit Hash:** To be provided separately.
 
 ## 1. Problem Definition
 Autonomous voice agents handling **100,000 daily calls** (~1.2M turns/day) risk PCI/PII leakage across ASR transcripts, skipped regulatory disclosures, prompt-injection authentication bypass, unauthorized fee waivers, TCPA opt-out violations, and coercive speech. LLM-as-a-judge auditing is slow, costly, and non-deterministic. VoiceGuard establishes a deterministic, fail-closed verification framework enforcing formal temporal invariants and continuous drift auditing at scale.
