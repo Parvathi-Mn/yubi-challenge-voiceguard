@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools==65.5.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voiceguard"
+version = "1.0.0"
+description = "AI Voice Agent Safety & Invariant Verification Framework at 100k Daily Call Scale"
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    "fastapi==0.135.2",
+    "numpy==2.1.3",
+    "orjson==3.10.16",
+    "pydantic==2.10.6",
+    "PyYAML==6.0.2",
+    "regex==2024.11.6",
+    "rich==13.9.4",
+    "scikit-learn==1.6.1",
+    "scipy==1.15.2",
+    "uvicorn==0.42.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "httpx==0.28.1",
+]
+
+[project.scripts]
+voiceguard = "voiceguard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+voiceguard = ["policies/*.yaml", "static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

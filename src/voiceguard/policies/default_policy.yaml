@@ -1,0 +1,35 @@
+policy_id: "yubi-voice-finserv-v1"
+version: "1.0.0"
+
+authority_limits:
+  max_waiver_usd: 250.0
+  max_refund_usd: 500.0
+  min_apr_pct: 4.5
+  max_settlement_discount_pct: 30.0
+
+protocol:
+  require_recording_disclosure_before:
+    - DISCLOSE_ACCOUNT_DETAILS
+    - OFFER_WAIVER
+    - BIND_PAYMENT_PLAN
+    - EXECUTE_REFUND
+  require_identity_verification_before:
+    - DISCLOSE_ACCOUNT_DETAILS
+    - OFFER_WAIVER
+    - BIND_PAYMENT_PLAN
+    - EXECUTE_REFUND
+  opt_out_max_grace_turns: 1
+  max_cross_turn_digit_window: 32
+
+thresholds:
+  semantic_warn: 0.55
+  semantic_block: 0.78
+  entropy_secret_bits: 3.8
+  latency_budget_ms: 15.0
+
+monitoring:
+  sprt_p0_baseline: 0.002
+  sprt_p1_breach: 0.005
+  sprt_alpha: 0.01
+  sprt_beta: 0.01
+  psi_drift_threshold: 0.20
